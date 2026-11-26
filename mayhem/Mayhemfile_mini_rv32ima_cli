@@ -1,0 +1,11 @@
+project: savantenvs/mini-rv32ima
+target: mini_rv32ima_cli
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mini_rv32ima_cli/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_mini_rv32ima_cli
+    libfuzzer: true
+    timeout: 5
